@@ -32,6 +32,9 @@ CPU(Central Processing Unit)는 컴퓨터 시스템의 중앙 처리 장치로�
     2) 레지스터 파일 접근
     3) 메모리 읽기/쓰기 설정
 
+<img width="592" height="567" alt="image" src="https://github.com/user-attachments/assets/765cb73b-6c36-49fc-8f48-68c138444e63" />
+
+
 **C. Execute(명령어 실행 단계)**
 
   Execute란? 디코딩된 명령어에 따라 CPU 내부의 구성 요소들이 연산, 메모리 접근, 제어 흐름 변경 등의 동작을 수행하는 단계
