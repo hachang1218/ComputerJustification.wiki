@@ -83,6 +83,9 @@ PC가 load [10] 명령어의 주소를 가리킴.
 
 operand 10은 메모리 주소를 의미.
 
+<img width="2251" height="1443" alt="491418880-075146fa-79f0-47c2-a8be-b4d83282a103" src="https://github.com/user-attachments/assets/9723b7d4-eba6-41ba-b4cc-d21ea3d2ab1d" />
+
+
 ### Execute 단계
 
 주소 10번지의 메모리 값(5)을 AC(누산기)에 저장.
@@ -105,6 +108,9 @@ PC가 add [11]의 주소로 이동하여 해당 명령어를 IR에 저장.
 
 → AC = AC + 7 = 12
 
+<img width="2280" height="1428" alt="491418930-de13da54-253d-4a4b-9b93-0b1fd639f0b9" src="https://github.com/user-attachments/assets/500037bf-a67c-4547-90d1-0c413dc81816" />
+
+
 ##  store [12]
 
 ### Fetch 단계
@@ -122,6 +128,9 @@ PC가 store [12]를 가리킴.
 현재 AC의 값(12)을 메모리 주소 12번지에 저장.
 
 → mem[12] = 12
+
+<img width="1571" height="802" alt="491419044-d8471cce-6933-45ce-b31b-fe80fa9f9e6b" src="https://github.com/user-attachments/assets/edc8baa4-e315-454a-b33c-effd8fcb5d16" />
+
 
 # 최종 결과
 
