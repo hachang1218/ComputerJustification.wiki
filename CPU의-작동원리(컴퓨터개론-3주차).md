@@ -1,59 +1,127 @@
-# CPU의 개요
-CPU(Central Processing Unit)는 컴퓨터 시스템의 중앙 처리 장치로서, 명령어 집합(Instruction Set Architecture, ISA)에 정의된 명령어들을 해석하고 실행한다.
-이 과정은 반복적인 3단계 사이클로 구성되며, 이를 명령어 사이클(Instruction Cycle) 또는 Fetch–Decode–Execute Cycle (FDE Cycle)이라 한다.
+# 1. CPU란 무엇인가?
 
-## 명령어 실행 사이클의 세 단계
+CPU(Central Processing Unit, 중앙 처리 장치)는 컴퓨터 시스템에서 명령어를 해석하고 실행하는 핵심 부품입니다. 프로그램의 연산, 제어, 데이터 이동 등의 모든 처리는 결국 CPU를 통해 수행됩니다.
 
-**A. Fetch(명령어 인출 단계)**
+CPU는 주로 다음과 같은 구성 요소로 이루어져 있습니다:
 
-  Fetch란? 프로그램 카운터(PC)가 지정한 주소에서 메모리에 저장된 명령어를 인출(fetch)하여, 명령어 레지스터(IR)에 로드하는 단계
+제어 장치 (Control Unit): 명령어를 해석하고 다른 하드웨어 구성 요소를 제어합니다.
 
-1. PC(Program Counter)는 다음에 실행할 명령어의 주소를 보유
+산술 논리 장치 (ALU, Arithmetic Logic Unit): 산술 연산 및 논리 연산을 수행합니다.
 
-2. 이 주소가 주소 버스(Address Bus)를 통해 메모리로 전달됨
+레지스터 (Register): CPU 내부에 존재하는 초고속 저장소로, 계산에 필요한 데이터를 임시로 저장합니다.
 
-3. 해당 주소에서 명령어가 데이터 버스(Data Bus)를 통해 CPU로 전달
+프로그램 카운터 (PC, Program Counter): 다음에 실행할 명령어의 주소를 가리킵니다.
 
-4. 명령어는 IR(Instruction Register)에 저장됨
+명령어 레지스터 (IR, Instruction Register): 현재 실행 중인 명령어를 저장합니다.
 
-5. PC는 보통 명령어 길이만큼 자동 증가 (예: +4 bytes)
+#  2. 명령어 사이클 (Fetch–Decode–Execute Cycle)
 
-**B. Decode(명령어 해석 단계)**
+CPU는 모든 명령어를 다음 세 단계로 처리합니다:
 
-  Decode란? IR에 저장된 명령어를 CPU 내부의 제어 장치(Control Unit)가 해석하여, 어떤 연산을 어떤 피연산자에 수행해야 하는지를 결정하는 단계
+## 1. Fetch (인출)
 
-1. 명령어는 보통 Opcode(연산 코드)와 피연산자(Operands)로 구성됨
+의미: 주기억장치(RAM)에서 실행할 명령어를 가져오는 단계
 
-2. 제어 장치는 명령어 포맷에 따라 Opcode를 파싱하고,
-필요한 피연산자 정보(레지스터 번호, 즉시 값, 메모리 주소 등)를 추출
+과정: 프로그램 카운터(PC)가 현재 실행할 명령어의 주소를 가리킨다. -> 해당 주소의 명령어가 메모리에서 **IR(Instruction Register)**로 로드된다. -> PC는 다음 명령어를 위해 +1 증가한다.
 
-3. 연산에 필요한 내부 회로 설정
-    1) ALU 제어 신호 생성
-    2) 레지스터 파일 접근
-    3) 메모리 읽기/쓰기 설정
+## 2. Decode (해독)
 
-<img width="592" height="567" alt="image" src="https://github.com/user-attachments/assets/765cb73b-6c36-49fc-8f48-68c138444e63" />
+의미: Fetch된 명령어를 CPU가 해석하는 단계
 
+과정: 명령어는 일반적으로 opcode (연산자) + **operand (피연산자)**로 구성되어 있음 -> 제어장치는 opcode를 분석하고 해당 작업을 어떤 하드웨어 유닛(ALU, 메모리 등)에서 수행할지 결정
 
-**C. Execute(명령어 실행 단계)**
+## 3. Execute (실행)
 
-  Execute란? 디코딩된 명령어에 따라 CPU 내부의 구성 요소들이 연산, 메모리 접근, 제어 흐름 변경 등의 동작을 수행하는 단계
+의미: 해석된 명령어를 실행하는 단계
 
-1. 산술/논리 연산: ALU가 레지스터 간 연산 수행 (예: ADD, SUB, AND 등)
+과정: ALU가 연산을 수행하거나 -> 메모리로부터 값을 읽거나 레지스터 값을 변경하거나 I/O 장치에 데이터를 보내는 등의 작업 수행
 
-   **-> 여기서 레지스터(Register)와 ALU란?**<br>
-    레지스터는 CPU 내부에 존재하는 초고속 임시 기억 장치로, 명령어 실행 중 필요한 데이터를 일시적으로 저장하는 역할을 한다.**(종류로는 PC, IR, MAR, MDR, FLAGS / STATUS)등이 있다.
-레지스터는 일반적으로 몇 비트(예: 32비트, 64비트)의 고정된 크기를 가지며, 메모리(RAM)보다 훨씬 빠르다.
+(이 사이클은 모든 명령어에 대해 반복되며, 컴퓨터가 프로그램을 순차적으로 실행할 수 있도록 합니다.)
 
-    ALU는 CPU의 핵심 계산 장치로, *산술 연산(+, –, , /) 및 논리 연산(AND, OR, NOT, XOR 등)을 수행하는 회로 블록이다.
+#  3. 고급 언어와 CPU 명령어: load, add, store 예시
+##  예제 개요
 
-2. 데이터 이동: 레지스터 ↔ 메모리 간의 데이터 전송 (예: LOAD, STORE)
+다음과 같은 간단한 어셈블리 수준 명령어가 있다고 가정합니다:
 
-3. 분기/점프: 프로그램 카운터(PC) 값 변경 → 조건문 및 루프 구현 (예: BEQ, JMP)
+```
+load [10]    ; 메모리 주소 10번에서 값을 읽어 누산기(AC)에 저장
+add [11]     ; 메모리 주소 11번의 값을 누산기(AC)에 더함
+store [12]   ; 누산기(AC)의 값을 메모리 주소 12번에 저장
 
-4. 시스템 명령: 입출력(I/O), 인터럽트 처리 등
+▶ 대응되는 고급 언어 (예: C 또는 Python)
+int mem[100];       // 메모리 공간
+mem[10] = 5;
+mem[11] = 7;
+mem[12] = 0;
 
-**D. 위 3가지의 실행 과정(그림으로 설명)**
+int AC = 0;         // 누산기 (Accumulator)
 
-<img width="511" height="841" alt="image" src="https://github.com/user-attachments/assets/2cfcb950-a494-485c-a426-94ceb0381046" />
-<img width="1050" height="596" alt="image" src="https://github.com/user-attachments/assets/114c0fca-cab4-47ac-9580-067fa89abd11" />
+// 어셈블리와 동일한 작업 수행
+AC = mem[10];       // load [10]
+AC = AC + mem[11];  // add [11]
+mem[12] = AC;       // store [12]
+```
+
+#  4. 각 명령어의 작동 과정 (정확하고 섬세한 해석)
+##   load [10]
+
+### Fetch 단계
+
+PC가 load [10] 명령어의 주소를 가리킴.
+
+해당 명령어를 메모리에서 읽어 IR에 저장.
+
+### Decode 단계
+
+제어 장치가 load가 데이터 이동 명령임을 파악.
+
+operand 10은 메모리 주소를 의미.
+
+### Execute 단계
+
+주소 10번지의 메모리 값(5)을 AC(누산기)에 저장.
+
+→ AC = 5
+
+##  add [11]
+
+### Fetch 단계
+
+PC가 add [11]의 주소로 이동하여 해당 명령어를 IR에 저장.
+
+### Decode 단계
+
+제어 장치는 add가 산술 연산임을 파악하고, operand 11을 해석.
+
+### Execute 단계
+
+주소 11번지의 메모리 값(7)을 AC에 더함.
+
+→ AC = AC + 7 = 12
+
+##  store [12]
+
+### Fetch 단계
+
+PC가 store [12]를 가리킴.
+
+명령어가 IR에 저장됨.
+
+### Decode 단계
+
+제어 장치는 store가 메모리에 데이터 저장 명령임을 인식.
+
+### Execute 단계
+
+현재 AC의 값(12)을 메모리 주소 12번지에 저장.
+
+→ mem[12] = 12
+
+# 최종 결과
+
+```
+mem[10] = 5
+mem[11] = 7
+mem[12] = 12  ← 연산 결과 저장됨
+AC      = 12
+```
