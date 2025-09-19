@@ -14,6 +14,9 @@ CPU는 주로 다음과 같은 구성 요소로 이루어져 있습니다:
 
 명령어 레지스터 (IR, Instruction Register): 현재 실행 중인 명령어를 저장합니다.
 
+<img width="1050" height="596" alt="image" src="https://github.com/user-attachments/assets/9c464ec4-76c4-4385-ac77-88040e03f63d" />
+
+
 #  2. 명령어 사이클 (Fetch–Decode–Execute Cycle)
 
 CPU는 모든 명령어를 다음 세 단계로 처리합니다:
@@ -38,7 +41,10 @@ CPU는 모든 명령어를 다음 세 단계로 처리합니다:
 
 (이 사이클은 모든 명령어에 대해 반복되며, 컴퓨터가 프로그램을 순차적으로 실행할 수 있도록 합니다.)
 
-#  3. 고급 언어와 CPU 명령어: load, add, store 예시
+<img width="800" height="304" alt="image" src="https://github.com/user-attachments/assets/3771a818-87c8-4684-a9d6-197aeae86ae3" />
+
+
+#  3. 고급 언어와 CPU 명령어: load, add, store 예시(인터프리터, 컴파일러)
 ##  예제 개요
 
 다음과 같은 간단한 어셈블리 수준 명령어가 있다고 가정합니다:
